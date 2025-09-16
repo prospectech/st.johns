@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. John School - Our Staff</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: #004080;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin-right: auto;
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        header {
+            background: url("{% static 'images/staff-hero.jpg' %}") no-repeat center/cover;
+            height: 50vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        /* Staff Section */
+        section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section h2 {
+            text-align: center;
+            color: #004080;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .staff-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .staff-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .staff-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .staff-card h2 {
+            margin: 15px 0 5px;
+            font-size: 1.4rem;
+            color: #004080;
+        }
+
+        .staff-card h3 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .staff-card p {
+            padding: 0 15px 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #00264d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <h1>St. John Kamiruri Secondary School</h1>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'staff' %}">Staff</a>
+        <a href="{% url 'school' %}">School</a>
+        <a href="{% url 'gallery' %}">Gallery</a>
+        <a href="{% url 'materials' %}">Learning Materials</a>
+        <a href="{% url 'about' %}">About Us</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <h1>Meet Our Staff</h1>
+    </header>
+
+    <!-- Staff Members -->
+    <section>
+        <h2>Our Leadership</h2>
+        <div class="staff-section">
+            <!-- Principal -->
+            <div class="staff-card">
+                <img src="{% static 'images/principal.jpg' %}" alt="Principal">
+                <h2>Mr. Stephen M. Kingori</h2>
+                <h3>Principal</h3>
+                <p>Mr. Kingori has been leading St. John Kamiruri Secondary with dedication and vision, ensuring academic excellence and holistic development for all students.</p>
+            </div>
+
+            <!-- Deputy Principal -->
+            <div class="staff-card">
+                <img src="{% static 'images/deputy.jpg' %}" alt="Deputy Principal">
+                <h2>Mr. Gichuru</h2>
+                <h3>Deputy Principal</h3>
+                <p>Mr. Gichuru works closely with students and staff to foster discipline, growth, and a strong learning environment.</p>
+            </div>
+
+            <!-- Dean of Academics -->
+            <div class="staff-card">
+                <img src="{% static 'images/academics.jpg' %}" alt="Dean of Academics">
+                <h2>Mr. Njuguna</h2>
+                <h3>Dean of Academics</h3>
+                <p>Oversees the academic programs and ensures the school maintains its tradition of excellence. Also heads Agriculture Studies.</p>
+            </div>
+
+            <!-- More Staff ... -->
+            <div class="staff-card">
+                <img src="{% static 'images/senior.jpg' %}" alt="Senior Teacher">
+                <h2>Mr. Karumba</h2>
+                <h3>Senior Teacher</h3>
+                <p>Passionate about mentoring students and leading welfare, journalism, and research clubs.</p>
+            </div>
+
+            <div class="staff-card">
+                <img src="{% static 'images/bursar.jpg' %}" alt="Bursar">
+                <h2>Mr. Nyaga</h2>
+                <h3>Bursar</h3>
+                <p>In charge of school accounts and financial management, ensuring transparency and accountability.</p>
+            </div>
+
+            <div class="staff-card">
+                <img src="{% static 'images/physics.jpg' %}" alt="HOD Physics">
+                <h2>Mr. Githua</h2>
+                <h3>HOD Physics</h3>
+                <p>Guides students in Physics and inspires innovation in science-related studies.</p>
+            </div>
+
+            <div class="staff-card">
+                <img src="{% static 'images/english.jpg' %}" alt="HOD English">
+                <h2>Mr. Muriuki</h2>
+                <h3>HOD English/Literature</h3>
+                <p>Experienced teacher leading the English department and supporting sports and games programs.</p>
+            </div>
+
+            <div class="staff-card">
+                <img src="{% static 'images/kiswahili.jpg' %}" alt="HOD Kiswahili">
+                <h2>Mr. Nderitu</h2>
+                <h3>HOD Kiswahili/Fasihi</h3>
+                <p>Heads Kiswahili department, teaches literature, and leads the school music club.</p>
+            </div>
+
+            <div class="staff-card">
+                <img src="{% static 'images/humanities.jpg' %}" alt="HOD Humanities">
+                <h2>Madam Magret</h2>
+                <h3>HOD Humanities</h3>
+                <p>Passionate teacher leading History and Religious Studies, and class teacher for Form Two.</p>
+            </div>
+
+            <div class="staff-card">
+                <img src="{% static 'images/MATHS.jpg' %}" alt="HOD mathematics">
+                <h2>Madam Margaret</h2>
+                <h3>HOD MATHEMATICS</h3>
+                <p>Madam margaret is a recent graduate from presbyterian university of east africa rich in deep knowledge of mathematics.she is Passionate in teaching leading the mathematics department and mentoring our students.</p>
+            </div>
+            <div class="staff-card">
+                <img src="{% static 'images/it.jpg' %}" alt="IT expert">
+                <h2>Mr Elijah</h2>
+                <h3>IT EXPERT</h3>
+                <p>Mr Elijah is an experienced IT expert with a degree in mathematics and computer science teaching computer studies and mathematics .</p>
+            </div>
+    </section>
+
+    <!-- Contact Section -->
+    <div class="contact-section">
+        <h2>Contact Us</h2>
+        <p><strong>Principal:</strong> 0722123456</p>
+        <p><strong>School Phone:</strong> 0712345678</p>
+        <p><strong>Email:</strong> stjohnschool@gmail.com</p>
+        <p><strong>Location:</strong> Kamiruri, Kenya</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 St. John Kamiruri Secondary School | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. John - School Life</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: #004080;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin-right: auto;
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero */
+        header {
+            background: url("{% static 'images/school-hero.jpg' %}") no-repeat center/cover;
+            height: 50vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2.section-title {
+            text-align: center;
+            color: #004080;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+            font-size: 1.3rem;
+            color: #004080;
+        }
+
+        .card p {
+            padding: 0 15px 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: #e6f0ff;
+            border-radius: 10px;
+            padding: 40px 20px;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .achievement-card h3 {
+            color: #004080;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #00264d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <h1>St. John Kamiruri Secondary School</h1>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'staff' %}">Staff</a>
+        <a href="{% url 'school' %}">School</a>
+        <a href="{% url 'gallery' %}">Gallery</a>
+        <a href="{% url 'materials' %}">Learning Materials</a>
+        <a href="{% url 'about' %}">About Us</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <h1>Life at St. John Kamiruri Secondary School</h1>
+    </header>
+
+    <!-- School Captain -->
+    <section>
+        <h2 class="section-title">School Captain</h2>
+        <div class="content-grid">
+            <div class="card">
+                <img src="{% static 'images/school-captain.jpg' %}" alt="School Captain">
+                <h3>cyrus cimba</h3>
+                <p>As the school captain, cyrus represents the voice of the students, promotes discipline, and leads by example in academics and extracurricular activities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- School Clubs -->
+    <section>
+        <h2 class="section-title">Our Clubs</h2>
+        <div class="content-grid">
+            <div class="card">
+                <img src="{% static 'images/scouts.jpg' %}" alt="Scouts Club">
+                <h3>Scouts Club</h3>
+                <p>The Scouts Club nurtures leadership, teamwork, and survival skills while encouraging service to the community and nation.</p>
+            </div>
+            <div class="card">
+                <img src="{% static 'images/research.jpg' %}" alt="Research Club">
+                <h3>Research Club</h3>
+                <p>Our Research Club provides students with the opportunity to explore science, innovation, and problem-solving through hands-on projects.</p>
+            </div>
+            <div class="card">
+                <img src="{% static 'images/debate.jpg' %}" alt="Debate Club">
+                <h3>Debate Club</h3>
+                <p>The Debate Club sharpens students’ critical thinking and communication skills, preparing them for leadership and public speaking roles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="achievements">
+        <h2 class="section-title">Our Achievements</h2>
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <h3>Top in Kieni West Sub-county</h3>
+                <p>St. John’s Kamiruri has consistently ranked <strong>1st in Kieni West Sub-county KCSE results</strong> for the past 5 years.</p>
+            </div>
+            <div class="achievement-card">
+                <h3>KCSE Excellence</h3>
+                <p>Over <strong>85% of our candidates</strong> qualify for university each year, a reflection of our strong academic culture.</p>
+            </div>
+            <div class="achievement-card">
+                <h3>National Recognition</h3>
+                <p>We are recognized across Nyeri County as a <strong>center of academic excellence</strong>, producing leaders and professionals nationwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <div class="contact-section">
+        <h2>Contact Us</h2>
+        <p><strong>Principal:</strong> 0722123456</p>
+        <p><strong>School Phone:</strong> 0712345678</p>
+        <p><strong>Email:</strong> kamirurisec@gmail.com</p>
+        <p><strong>Location:</strong> Kamiruri, Kenya</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 St. John Kamiruri Secondary School | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

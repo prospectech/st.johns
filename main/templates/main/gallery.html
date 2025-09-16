@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. John’s Kamiruri Secondary - Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: #004080;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin-right: auto;
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero */
+        header {
+            background: url("{% static 'images/gallery-hero.jpg' %}") no-repeat center/cover;
+            height: 40vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2.section-title {
+            text-align: center;
+            color: #004080;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #00264d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+     <nav>
+        <h1>St. John Kamiruri Secondary School</h1>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'staff' %}">Staff</a>
+        <a href="{% url 'school' %}">School</a>
+        <a href="{% url 'gallery' %}">Gallery</a>
+        <a href="{% url 'materials' %}">Learning Materials</a>
+        <a href="{% url 'about' %}">About Us</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <h1>Our School Gallery</h1>
+    </header>
+
+    <!-- Gallery Section -->
+    <section>
+        <h2 class="section-title">Moments at St. John’s Kamiruri</h2>
+        <div class="gallery-grid">
+            <img src="{% static 'images/gallery1.jpg' %}" alt="School Event 1">
+            <img src="{% static 'images/gallery2.jpg' %}" alt="School Event 2">
+            <img src="{% static 'images/gallery3.jpg' %}" alt="School Event 3">
+            <img src="{% static 'images/gallery4.jpg' %}" alt="School Event 4">
+            <img src="{% static 'images/gallery5.jpg' %}" alt="School Event 5">
+            <img src="{% static 'images/gallery6.jpg' %}" alt="School Event 6">
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <div class="contact-section">
+        <h2>Contact Us</h2>
+        <p><strong>Principal:</strong> 0722123456</p>
+        <p><strong>School Phone:</strong> 0712345678</p>
+        <p><strong>Email:</strong> kamirurisec@gmail.com</p>
+        <p><strong>Location:</strong> Kamiruri, Kenya</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 St. John’s Kamiruri Secondary School | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

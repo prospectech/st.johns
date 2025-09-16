@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - St. John Kamiruri Secondary School</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: #004080;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin-right: auto;
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        header {
+            background: url("{% static 'images/about-hero.jpg' %}") no-repeat center/cover;
+            height: 40vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        /* General Section */
+        section {
+            padding: 50px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #004080;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .school-info, .principal-message, .curriculum, .contact-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .principal-message img {
+            float: left;
+            margin: 0 20px 20px 0;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .curriculum ul {
+            padding-left: 20px;
+        }
+
+        .curriculum ul li {
+            margin: 8px 0;
+        }
+
+        /* Contact */
+        .contact-section p {
+            text-align: center;
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+
+        .contact-section strong {
+            color: #004080;
+        }
+
+        /* Footer */
+        footer {
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+   <!-- Navbar -->
+   <nav>
+        <h1>St John Kamiruri Secondary School</h1>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'staff' %}">Staff</a>
+        <a href="{% url 'school' %}">School</a>
+        <a href="{% url 'gallery' %}">Gallery</a>
+        <a href="{% url 'materials' %}">Learning Materials</a>
+        <a href="{% url 'about' %}">About Us</a>
+    </nav>
+
+    <!-- Hero -->
+    <header>
+        <h1>About Us</h1>
+    </header>
+
+    <!-- About Section -->
+    <section>
+        <div class="school-info">
+            <h2>St. John Kamiruri Secondary School</h2>
+            <p>
+                St. John Kamiruri Secondary School is a public secondary school committed to academic 
+                excellence, discipline, and holistic student growth. Located in Nyeri County, the school 
+                provides a conducive environment for learning while instilling values of integrity, 
+                responsibility, and teamwork among students. We have consistently topped Kieni West Sub-County in KCSE exams.
+            </p>
+            <h2>School Information</h2>
+            <ul class="info-list">
+                <li><strong>School Name:</strong> Kamiruri Secondary School</li>
+                <li><strong>County:</strong> Nyeri County</li>
+                <li><strong>Sub County:</strong> Kieni West Sub County</li>
+                <li><strong>Level:</strong> Secondary</li>
+                <li><strong>Sponsored By:</strong> Public</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Principal’s Message -->
+    <section>
+        <div class="principal-message">
+            <h2>Message from the Principal</h2>
+            <img src="{% static 'images/principal.jpg' %}" alt="Principal">
+            <p>
+                Welcome to St. John Kamiruri Secondary School. As the principal, I take pride in our school’s 
+                tradition of academic excellence and discipline. Our mission is to nurture young minds, instill 
+                strong moral values, and empower students to achieve their full potential. Together with our 
+                dedicated staff, we strive to create a learning environment that is inclusive, innovative, and inspiring.
+            </p>
+            <p><em>Mr Stephen .M . Kingori-Principal, St. John Kamiruri Secondary School</em></p>
+        </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section>
+        <div class="curriculum">
+            <h2>Our Curriculum</h2>
+            <p>
+                We follow the Kenyan Secondary Education Curriculum (8-4-4 / CBC transition) with a strong emphasis 
+                on both academic and co-curricular activities.
+            </p>
+            <ul>
+                <li><strong>Sciences:</strong> Mathematics, Physics, Chemistry, Biology</li>
+                <li><strong>Languages:</strong> English, Kiswahili</li>
+                <li><strong>Humanities:</strong> History, Geography, CRE</li>
+                <li><strong>Technical & Applied:</strong> Agriculture, Business Studies, Computer Studies</li>
+                <li><strong>Co-curricular:</strong> Sports, Music, Drama, Debate, Clubs & Societies</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section>
+        <div class="contact-section">
+            <h2>Contact Us</h2>
+            <p><strong>Principal’s Phone:</strong> 0722123456</p>
+            <p><strong>School Phone:</strong> 0712345678</p>
+            <p><strong>Email:</strong> stjohnschool@gmail.com</p>
+            <p><strong>Location:</strong> Kamiruri, Kieni West Sub-County, Nyeri County</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 St. John Kamiruri Secondary School | All Rights Reserved</p>
+    </footer>
+</body>
+</html>
